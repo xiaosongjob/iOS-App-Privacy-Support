@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline iOS Apps — Privacy &amp; Support</title>
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --card: #16161b;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f4efe8;
+      --muted: #b0a9a0;
+      --accent: #d99b52;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #faf9f7;
+        --card: #ffffff;
+        --border: rgba(0, 0, 0, 0.08);
+        --text: #18181b;
+        --muted: #52525b;
+        --accent: #b45309;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .wrap {
+      max-width: 520px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    p { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+    .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    a {
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Privacy &amp; Support</h1>
+    <p>Minimalist, 100% offline iOS utility apps. Buy once, own forever.</p>
+    <div class="links">
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./support.html">Support &amp; FAQ</a>
+    </div>
+  </main>
+</body>
+</html>
