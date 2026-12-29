@@ -4,67 +4,340 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Offline iOS Apps — Privacy &amp; Support</title>
+  <meta name="description" content="Minimalist, 100% offline iOS utility apps. No accounts, no tracking, no subscriptions." />
   <style>
     :root {
-      --bg: #0a0a0c;
-      --card: #16161b;
+      --bg: #09090b;
+      --bg-glow: rgba(224, 164, 88, 0.09);
+      --card: #121216;
+      --surface: #19191f;
       --border: rgba(255, 255, 255, 0.08);
-      --text: #f4efe8;
-      --muted: #b0a9a0;
-      --accent: #d99b52;
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f5f3ef;
+      --muted: #9e9b95;
+      --accent: #e0a458;
+      --accent-soft: rgba(224, 164, 88, 0.12);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
     @media (prefers-color-scheme: light) {
       :root {
-        --bg: #faf9f7;
+        --bg: #f8f7f4;
+        --bg-glow: rgba(180, 102, 24, 0.07);
         --card: #ffffff;
-        --border: rgba(0, 0, 0, 0.08);
-        --text: #18181b;
-        --muted: #52525b;
-        --accent: #b45309;
+        --surface: #f3f1ec;
+        --border: rgba(20, 20, 22, 0.08);
+        --border-strong: rgba(20, 20, 22, 0.15);
+        --text: #141416;
+        --muted: #5c5a55;
+        --accent: #a65e14;
+        --accent-soft: rgba(166, 94, 20, 0.09);
+        --shadow: 0 18px 48px rgba(20, 20, 22, 0.06);
       }
     }
+    * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(640px 320px at 50% -60px, var(--bg-glow), transparent 72%);
       color: var(--text);
-      display: flex;
+      line-height: 1.6;
       min-height: 100vh;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      display: flex;
+      flex-direction: column;
     }
-    .wrap {
-      max-width: 520px;
+    .container {
       width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 28px;
-      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
-    h1 { margin: 0 0 8px; font-size: 26px; }
-    p { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
-    .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    a {
-      color: var(--accent);
-      border: 1px solid var(--border);
-      padding: 10px 18px;
-      border-radius: 999px;
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0 36px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
       text-decoration: none;
       font-size: 14px;
       font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(224, 164, 88, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .nav a:hover { color: var(--text); }
+    .nav a.active {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 44px 36px 36px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 5vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+    .lead {
+      margin: 0 0 32px;
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+    }
+    .pillar-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .pillar h2 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .pillar p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .action-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+    .action-card:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+      transform: translateY(-1px);
+    }
+    .action-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+    .action-sub {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .arrow {
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+    .action-card:hover .arrow { transform: translateX(3px); }
+
+    .footer {
+      margin-top: auto;
+      padding-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer a:hover { color: var(--text); }
+
+    @media (max-width: 620px) {
+      .hero { padding: 30px 22px 26px; border-radius: 20px; }
+      .pillars, .actions { grid-template-columns: 1fr; }
+      .topbar { padding-bottom: 24px; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <h1>Privacy &amp; Support</h1>
-    <p>Minimalist, 100% offline iOS utility apps. Buy once, own forever.</p>
-    <div class="links">
-      <a href="./privacy.html">Privacy Policy</a>
-      <a href="./support.html">Support &amp; FAQ</a>
-    </div>
-  </main>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+            <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
+          </svg>
+        </span>
+        <span>Offline iOS Apps</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a class="active" href="./index.html">Home</a>
+        <a href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <div class="eyebrow"><span class="dot"></span> Independent iOS Utilities</div>
+      <h1>Quiet, offline tools.<br />Owned forever.</h1>
+      <p class="lead">
+        We build minimalist native iOS apps designed to stay fast, private, and free from subscriptions, ads, or accounts.
+      </p>
+
+      <section class="pillars" aria-label="Core Principles">
+        <div class="pillar">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h2>100% Local</h2>
+          <p>Zero external servers, zero analytics, and zero third-party tracking SDKs.</p>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <h2>One-Time Purchase</h2>
+          <p>Simple optional unlock via Apple App Store. No recurring subscriptions.</p>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2" width="12" height="20" rx="3"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+          </div>
+          <h2>Native iOS</h2>
+          <p>Crafted with SwiftUI for instant launch, offline reliability, and clean exports.</p>
+        </div>
+      </section>
+
+      <section class="actions" aria-label="Resources">
+        <a class="action-card" href="./support.html">
+          <div>
+            <span class="action-title">Support &amp; FAQ</span>
+            <span class="action-sub">Restore purchases, exports, and direct email</span>
+          </div>
+          <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+        <a class="action-card" href="./privacy.html">
+          <div>
+            <span class="action-title">Privacy Policy</span>
+            <span class="action-sub">Plain-English zero-data commitment</span>
+          </div>
+          <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>100% Offline · Zero Tracking · Built for iOS</span>
+      <a href="mailto:andebabadev+support@gmail.com">andebabadev+support@gmail.com</a>
+    </footer>
+  </div>
 </body>
 </html>

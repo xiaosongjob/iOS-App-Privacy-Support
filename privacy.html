@@ -3,81 +3,357 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy</title>
+  <title>Privacy Policy — Offline iOS Apps</title>
+  <meta name="description" content="Zero data collection privacy policy for our 100% offline iOS utility apps." />
   <style>
     :root {
-      --bg: #0a0a0c;
-      --card: #16161b;
+      --bg: #09090b;
+      --bg-glow: rgba(224, 164, 88, 0.08);
+      --card: #121216;
+      --surface: #19191f;
       --border: rgba(255, 255, 255, 0.08);
-      --text: #f4efe8;
-      --muted: #b0a9a0;
-      --accent: #d99b52;
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f5f3ef;
+      --muted: #9e9b95;
+      --accent: #e0a458;
+      --accent-soft: rgba(224, 164, 88, 0.12);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.1);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
     @media (prefers-color-scheme: light) {
       :root {
-        --bg: #faf9f7;
+        --bg: #f8f7f4;
+        --bg-glow: rgba(180, 102, 24, 0.06);
         --card: #ffffff;
-        --border: rgba(0, 0, 0, 0.08);
-        --text: #18181b;
-        --muted: #52525b;
-        --accent: #b45309;
+        --surface: #f3f1ec;
+        --border: rgba(20, 20, 22, 0.08);
+        --border-strong: rgba(20, 20, 22, 0.15);
+        --text: #141416;
+        --muted: #5c5a55;
+        --accent: #a65e14;
+        --accent-soft: rgba(166, 94, 20, 0.09);
+        --green: #15803d;
+        --green-soft: rgba(21, 128, 61, 0.09);
+        --shadow: 0 18px 48px rgba(20, 20, 22, 0.06);
       }
     }
     * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(640px 300px at 50% -60px, var(--bg-glow), transparent 72%);
       color: var(--text);
       line-height: 1.65;
-      padding: 40px 20px 64px;
+      min-height: 100vh;
     }
-    .wrap {
-      max-width: 680px;
+    .container {
+      width: 100%;
+      max-width: 720px;
       margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0 32px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(224, 164, 88, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 28px;
+      padding: 4px;
+      border-radius: 999px;
     }
-    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.3px; }
-    .meta { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
-    h2 { font-size: 16px; margin: 24px 0 8px; }
-    p { color: var(--muted); font-size: 15px; margin: 0 0 10px; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .footer {
-      margin-top: 32px;
-      padding-top: 18px;
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .nav a:hover { color: var(--text); }
+    .nav a.active {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .sheet {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 36px 36px;
+      box-shadow: var(--shadow);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4.5vw, 32px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-bottom: 24px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .summary-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .summary-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .summary-val {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .section {
+      padding: 20px 0;
       border-top: 1px solid var(--border);
+    }
+    .section:first-of-type { border-top: 1px solid var(--border); }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .section-num {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    strong { color: var(--text); font-weight: 600; }
+    a.inline {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    a.inline:hover { text-decoration: underline; }
+
+    .contact-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-copy {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-copy:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .footer {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
       font-size: 13px;
       color: var(--muted);
+    }
+    .footer a { color: var(--muted); text-decoration: none; }
+    .footer a:hover { color: var(--text); }
+
+    @media (max-width: 620px) {
+      .sheet { padding: 28px 20px 24px; border-radius: 20px; }
+      .summary-strip { grid-template-columns: 1fr; }
+      .topbar { padding-bottom: 22px; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <h1>Privacy Policy</h1>
-    <div class="meta">Effective Date: December 2026 · Applies to all 100% offline iOS apps published under this developer account.</div>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+            <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
+          </svg>
+        </span>
+        <span>Offline iOS Apps</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html">Home</a>
+        <a href="./support.html">Support</a>
+        <a class="active" href="./privacy.html">Privacy</a>
+      </nav>
+    </header>
 
-    <h2>1. Zero Data Collection</h2>
-    <p>Our apps are built to be <strong>100% local and offline</strong>. We do not collect, transmit, sell, or share any personal information, personal records, analytics, or usage data. We do not operate external servers and do not include any third-party advertising or tracking SDKs.</p>
+    <main class="sheet">
+      <div class="badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Data Not Collected
+      </div>
+      <h1>Privacy Policy</h1>
+      <div class="meta">Effective Date: December 2026 · Applies to all 100% offline iOS apps published under this developer account.</div>
 
-    <h2>2. Local Storage &amp; Optional Apple iCloud Sync</h2>
-    <p>All entries, preferences, and exported files are stored locally on your device. Where iCloud Sync is available and enabled, your data syncs exclusively through your private Apple iCloud account via Apple CloudKit. We never have access to your iCloud data.</p>
+      <div class="summary-strip" aria-label="Privacy at a Glance">
+        <div class="summary-item">
+          <span class="summary-label">Storage</span>
+          <span class="summary-val">On-Device Only</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Tracking</span>
+          <span class="summary-val">Zero Analytics &amp; Ads</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Accounts</span>
+          <span class="summary-val">No Sign-In Required</span>
+        </div>
+      </div>
 
-    <h2>3. In-App Purchases</h2>
-    <p>All one-time purchases and optional tips are processed securely by Apple through the App Store (StoreKit). We do not receive or store your payment information.</p>
+      <section class="section">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2>Zero Data Collection</h2>
+        </div>
+        <p>Our apps are built to be <strong>100% local and offline</strong>. We do not collect, transmit, sell, or share any personal information, personal records, analytics, or usage data. We do not operate external servers and do not include any third-party advertising or tracking SDKs.</p>
+      </section>
 
-    <h2>4. Informational Use Disclaimer</h2>
-    <p>Where an app includes personal health or wellness logging features, it is intended solely as a personal record-keeping tool and does not provide medical advice, diagnosis, or treatment.</p>
+      <section class="section">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2>Local Storage &amp; Optional Apple iCloud Sync</h2>
+        </div>
+        <p>All entries, preferences, and exported files are stored locally on your device. Where iCloud Sync is available and enabled, your data syncs exclusively through your private Apple iCloud account via Apple CloudKit. We never have access to your iCloud data.</p>
+      </section>
 
-    <h2>5. Contact</h2>
-    <p>If you have any questions about this Privacy Policy, please contact us at <a href="mailto:andebabadev+support@gmail.com">andebabadev+support@gmail.com</a>.</p>
+      <section class="section">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2>In-App Purchases</h2>
+        </div>
+        <p>All one-time purchases and optional tips are processed securely by Apple through the App Store (StoreKit). We do not receive or store your payment information.</p>
+      </section>
 
-    <div class="footer">
-      <a href="./support.html">Support &amp; FAQ</a> · <a href="./index.html">Home</a>
-    </div>
-  </main>
+      <section class="section">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2>Informational Use Disclaimer</h2>
+        </div>
+        <p>Where an app includes personal health, wellness, or estimation logging features, it is intended solely as a personal record-keeping and calculation tool and does not provide medical, legal, financial, or engineering advice, diagnosis, or treatment.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <h2>Contact</h2>
+        </div>
+        <p>If you have any questions about this Privacy Policy, please reach out at <a class="inline" href="mailto:andebabadev+support@gmail.com">andebabadev+support@gmail.com</a>.</p>
+        <div class="contact-row">
+          <button class="btn-copy" type="button" data-copy="andebabadev+support@gmail.com">Copy Support Email</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span><a href="./support.html">Support &amp; FAQ</a> · <a href="./index.html">Home</a></span>
+      <span>100% Offline · Zero Tracking</span>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            var orig = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(function () { btn.textContent = orig; }, 1800);
+          });
+        }
+      });
+    });
+  </script>
 </body>
 </html>

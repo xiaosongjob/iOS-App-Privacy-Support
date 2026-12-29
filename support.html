@@ -3,91 +3,341 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>App Support &amp; FAQ</title>
+  <title>Support &amp; FAQ — Offline iOS Apps</title>
+  <meta name="description" content="Help, frequently asked questions, and direct email support for our 100% offline iOS utility apps." />
   <style>
     :root {
-      --bg: #0a0a0c;
-      --card: #16161b;
+      --bg: #09090b;
+      --bg-glow: rgba(224, 164, 88, 0.08);
+      --card: #121216;
+      --surface: #19191f;
       --border: rgba(255, 255, 255, 0.08);
-      --text: #f4efe8;
-      --muted: #b0a9a0;
-      --accent: #d99b52;
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f5f3ef;
+      --muted: #9e9b95;
+      --accent: #e0a458;
+      --accent-ink: #141210;
+      --accent-soft: rgba(224, 164, 88, 0.12);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
     @media (prefers-color-scheme: light) {
       :root {
-        --bg: #faf9f7;
+        --bg: #f8f7f4;
+        --bg-glow: rgba(180, 102, 24, 0.06);
         --card: #ffffff;
-        --border: rgba(0, 0, 0, 0.08);
-        --text: #18181b;
-        --muted: #52525b;
-        --accent: #b45309;
+        --surface: #f3f1ec;
+        --border: rgba(20, 20, 22, 0.08);
+        --border-strong: rgba(20, 20, 22, 0.15);
+        --text: #141416;
+        --muted: #5c5a55;
+        --accent: #b46618;
+        --accent-ink: #ffffff;
+        --accent-soft: rgba(180, 102, 24, 0.09);
+        --shadow: 0 18px 48px rgba(20, 20, 22, 0.06);
       }
     }
     * { box-sizing: border-box; }
+    html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(640px 300px at 50% -60px, var(--bg-glow), transparent 72%);
       color: var(--text);
       line-height: 1.65;
-      padding: 40px 20px 64px;
+      min-height: 100vh;
     }
-    .wrap {
-      max-width: 680px;
+    .container {
+      width: 100%;
+      max-width: 720px;
       margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0 32px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(224, 164, 88, 0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 28px;
+      padding: 4px;
+      border-radius: 999px;
     }
-    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.3px; }
-    .meta { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
-    .cta {
-      display: inline-block;
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .nav a:hover { color: var(--text); }
+    .nav a.active {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .sheet {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 36px 36px;
+      box-shadow: var(--shadow);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4.5vw, 32px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 24px;
+    }
+
+    .cta-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 32px;
+    }
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--accent);
-      color: #111;
+      color: var(--accent-ink);
       font-weight: 600;
       font-size: 14px;
       padding: 10px 18px;
       border-radius: 999px;
       text-decoration: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .cta-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-copy {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-copy:hover { border-color: var(--accent); color: var(--accent); }
+    .email-caption {
+      width: 100%;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .faq-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       margin-bottom: 28px;
     }
-    h2 { font-size: 16px; margin: 22px 0 6px; }
-    p { color: var(--muted); font-size: 15px; margin: 0 0 12px; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .footer {
-      margin-top: 32px;
-      padding-top: 18px;
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0 18px;
+      transition: border-color 0.15s ease;
+    }
+    details[open] { border-color: var(--border-strong); }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--accent);
+      line-height: 1;
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+    details[open] summary::after {
+      content: "−";
+    }
+    details p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    strong { color: var(--text); font-weight: 600; }
+
+    .note {
+      padding-top: 20px;
       border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .note a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .note a:hover { text-decoration: underline; }
+
+    .footer {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
       font-size: 13px;
       color: var(--muted);
+    }
+    .footer a { color: var(--muted); text-decoration: none; }
+    .footer a:hover { color: var(--text); }
+
+    @media (max-width: 620px) {
+      .sheet { padding: 28px 20px 24px; border-radius: 20px; }
+      .topbar { padding-bottom: 22px; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <h1>App Support &amp; FAQ</h1>
-    <div class="meta">Minimalist, 100% offline iOS utility apps · Buy once, own forever</div>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+            <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
+          </svg>
+        </span>
+        <span>Offline iOS Apps</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="./index.html">Home</a>
+        <a class="active" href="./support.html">Support</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+    </header>
 
-    <a class="cta" href="mailto:andebabadev+support@gmail.com">Email Support: andebabadev+support@gmail.com</a>
+    <main class="sheet">
+      <h1>Support &amp; FAQ</h1>
+      <div class="meta">Minimalist, 100% offline iOS utility apps · Buy once, own forever</div>
 
-    <h2>How do I restore my one-time purchase on a new iPhone?</h2>
-    <p>Open <strong>Settings</strong> inside the app and tap <strong>Restore Purchases</strong>. Make sure you are signed in with the same Apple Account used for the original purchase.</p>
+      <div class="cta-bar">
+        <a class="cta-primary" href="mailto:andebabadev+support@gmail.com">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M22 6l-10 7L2 6"/>
+          </svg>
+          Email Support
+        </a>
+        <button class="btn-copy" type="button" data-copy="andebabadev+support@gmail.com">Copy Email Address</button>
+        <div class="email-caption">Direct inbox: <strong>andebabadev+support@gmail.com</strong> · Please include the app name and iOS version.</div>
+      </div>
 
-    <h2>How does iCloud Sync work?</h2>
-    <p>Your records sync automatically through your private Apple iCloud account. No account registration is required, and your data never touches any third-party server.</p>
+      <div class="faq-title">Frequently Asked Questions</div>
+      <div class="faq-list">
+        <details open>
+          <summary>How do I restore my one-time purchase on a new iPhone?</summary>
+          <p>Open <strong>Settings</strong> inside the app and tap <strong>Restore Purchases</strong>. Make sure you are signed in with the same Apple Account used for the original App Store purchase.</p>
+        </details>
 
-    <h2>How do I export my data or reports?</h2>
-    <p>Export features (such as printable PDF reports) are generated 100% locally on your device using the in-app export button and can be shared or printed via iOS Share Sheet.</p>
+        <details>
+          <summary>Where is my data stored? Do I need an account?</summary>
+          <p>No account or sign-in is ever required. All records and settings are stored <strong>100% locally on your device</strong>. Where optional iCloud Sync is supported and enabled, data syncs privately through your personal Apple iCloud account and never touches any third-party server.</p>
+        </details>
 
-    <h2>Still need help?</h2>
-    <p>Please include the app name in your email to <a href="mailto:andebabadev+support@gmail.com">andebabadev+support@gmail.com</a> and we will get back to you as soon as possible.</p>
+        <details>
+          <summary>How do I export or print my reports?</summary>
+          <p>Export features (such as printable PDF reports) are generated <strong>100% locally on your device</strong>. Tap the in-app export button to save to Files, print via AirPrint, or share using the standard iOS Share Sheet.</p>
+        </details>
 
-    <div class="footer">
-      <a href="./privacy.html">Privacy Policy</a> · <a href="./index.html">Home</a>
-    </div>
-  </main>
+        <details>
+          <summary>How do refunds work for App Store purchases?</summary>
+          <p>All payments and billing are handled directly by Apple. If you need to request a refund, visit <a href="https://reportaproblem.apple.com" rel="noopener noreferrer">reportaproblem.apple.com</a> and sign in with your Apple Account.</p>
+        </details>
+      </div>
+
+      <div class="note">
+        Still need help? Send us a note at <a href="mailto:andebabadev+support@gmail.com">andebabadev+support@gmail.com</a> and we will get back to you as soon as possible.
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span><a href="./privacy.html">Privacy Policy</a> · <a href="./index.html">Home</a></span>
+      <span>100% Offline · Zero Subscriptions</span>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            var orig = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(function () { btn.textContent = orig; }, 1800);
+          });
+        }
+      });
+    });
+  </script>
 </body>
 </html>
