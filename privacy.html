@@ -8,34 +8,36 @@
   <style>
     :root {
       --bg: #09090b;
-      --bg-glow: rgba(224, 164, 88, 0.08);
+      --bg-glow: rgba(59, 130, 246, 0.12);
       --card: #121216;
       --surface: #19191f;
       --border: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #f5f3ef;
-      --muted: #9e9b95;
-      --accent: #e0a458;
-      --accent-soft: rgba(224, 164, 88, 0.12);
+      --text: #f5f7fa;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.14);
       --green: #4ade80;
       --green-soft: rgba(74, 222, 128, 0.1);
       --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
     @media (prefers-color-scheme: light) {
       :root {
-        --bg: #f8f7f4;
-        --bg-glow: rgba(180, 102, 24, 0.06);
+        --bg: #f8fafc;
+        --bg-glow: rgba(37, 99, 235, 0.07);
         --card: #ffffff;
-        --surface: #f3f1ec;
-        --border: rgba(20, 20, 22, 0.08);
-        --border-strong: rgba(20, 20, 22, 0.15);
-        --text: #141416;
-        --muted: #5c5a55;
-        --accent: #a65e14;
-        --accent-soft: rgba(166, 94, 20, 0.09);
+        --surface: #f1f5f9;
+        --border: rgba(15, 23, 42, 0.08);
+        --border-strong: rgba(15, 23, 42, 0.15);
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --accent-soft: rgba(37, 99, 235, 0.1);
         --green: #15803d;
         --green-soft: rgba(21, 128, 61, 0.09);
-        --shadow: 0 18px 48px rgba(20, 20, 22, 0.06);
+        --shadow: 0 18px 48px rgba(15, 23, 42, 0.06);
       }
     }
     * { box-sizing: border-box; }
@@ -77,7 +79,7 @@
       height: 26px;
       border-radius: 7px;
       background: var(--accent-soft);
-      border: 1px solid rgba(224, 164, 88, 0.28);
+      border: 1px solid rgba(59, 130, 246, 0.32);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -209,16 +211,34 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
     .btn-copy {
       appearance: none;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 14.5px;
       font-weight: 500;
-      padding: 7px 14px;
-      border-radius: 999px;
+      padding: 12px 18px;
+      border-radius: 12px;
       cursor: pointer;
       transition: border-color 0.15s ease, color 0.15s ease;
     }
@@ -304,7 +324,7 @@
           <span class="section-num">02</span>
           <h2>Local Storage &amp; Optional Apple iCloud Sync</h2>
         </div>
-        <p>All entries, preferences, and exported files are stored locally on your device. Where iCloud Sync is available and enabled, your data syncs exclusively through your private Apple iCloud account via Apple CloudKit. We never have access to your iCloud data.</p>
+        <p>All entries, preferences, and user-created data are stored locally on your device. Where optional Apple iCloud Sync is supported and enabled, your data syncs exclusively through your private Apple iCloud account via Apple CloudKit. We never have access to your iCloud data.</p>
       </section>
 
       <section class="section">
@@ -330,7 +350,8 @@
         </div>
         <p>If you have any questions about this Privacy Policy, please reach out at <a class="inline" href="mailto:andebabadev+support@gmail.com">andebabadev+support@gmail.com</a>.</p>
         <div class="contact-row">
-          <button class="btn-copy" type="button" data-copy="andebabadev+support@gmail.com">Copy Support Email</button>
+          <a class="btn-primary" href="mailto:andebabadev+support@gmail.com">Email Support</a>
+          <button class="btn-copy" type="button" data-copy="andebabadev+support@gmail.com">Copy Email</button>
         </div>
       </section>
     </main>
